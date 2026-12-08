@@ -1,0 +1,29 @@
+{
+  "name": "fastighetskollen",
+  "version": "1.9.1",
+  "description": "Fastighetskollen – fastighetsarkiv med 3D-modell, planritningar, tekniska uppgifter och förbrukning",
+  "main": "main.js",
+  "author": "Fastighetskollen",
+  "scripts": {
+    "start": "electron .",
+    "postinstall": "node scripts/copy-pdfjs.js",
+    "bygg": "electron-builder --win"
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.9",
+    "three": "0.128.0"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8",
+    "pdfjs-dist": "4.10.38"
+  },
+  "build": {
+    "appId": "se.fastighetskollen.app",
+    "productName": "Fastighetskollen",
+    "directories": { "output": "dist" },
+    "win": { "target": ["nsis", "portable"], "icon": "icon.ico" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true },
+    "publish": [{ "provider": "github", "owner": "EM1LW3ST", "repo": "Fastighetskollen", "releaseType": "release" }]
+  }
+}

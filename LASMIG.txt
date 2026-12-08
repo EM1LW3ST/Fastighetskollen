@@ -1,0 +1,130 @@
+FASTIGHETSKOLLEN 1.9.1 – SNABBGUIDE (Windows)
+===========================================
+
+NYTT I v1.9.1
+- PDF-läsaren laddas nu på ett sätt som inte beror på filsökvägar (fungerar även i den byggda .exe-filen). Om en PDF ändå inte går att läsa visas nu själva felmeddelandet i appen.
+
+NYTT I v1.9
+- PDF-ritningar omvandlas nu till bild vid import (sida 1 blir planritning, fler sidor hamnar under Filer). Då fungerar ikoner och objekt på dem. Befintliga PDF:er: knappen "Gör om till bild". PDF:er i Filer visar nu en miniatyr av första sidan. Inbyggd PDF-läsare (mappen src/pdfjs) behövs, ta inte bort den.
+- Rum och ytor: kontraktsinnehavare per rum och reglaget Uthyrd. Summering för våningen och alla våningar: uthyrd yta, vakant yta och procent.
+- Hyresgäster-fliken räknar nu in rummen du lagt in för hand.
+
+NYTT I v1.8.2
+- Rum och ytor: välj rum i en lista (eller "Eget namn..."), m² står alltid kvar vid ytan, tomma rader läggs till med Enter.
+- Ta bort bilden: knappen "Ta bort bilden" finns vid planritningen och raderar även filen under Filer.
+- Importerade bilder som inte visades (bara en ikon) laddas nu in på ett säkrare sätt. PDF-visning aktiverad.
+
+NYTT I v1.8.1
+- Planritningar: importerad bild kan nu fyllas med ikoner (brandvarnare, elcentral, vatten m.m.) och objekt (kylskåp, tvättmaskin m.m.) via knappen "Lägg ikoner och objekt på bilden". Gäller PNG/JPG. För PDF: exportera som PNG först.
+- Ny sektion "Rum och ytor" under varje planritning: skriv in rum och kvadratmeter själv, lägg till och ta bort fritt, oberoende av bilden. Summa per våning och totalt.
+- Rättade ett fel i v1.8 som kunde slå på skrivskyddat läge av misstag.
+
+NYTT I v1.8 - SAMARBETE MED ROLLER
+- Dela > Samarbeta live: bjud in en kollega via e-post som "Kan läsa" eller "Kan redigera". Hen måste ha ett konto med exakt den adressen.
+- Delade fastigheter märks DELAD, synkas automatiskt (foton, ritningar, dokument) och uppdateras hos alla. Nycklar och koder delas aldrig.
+- Läsare ser fastigheten skrivskyddad. Ägaren kan ändra behörighet, ta bort åtkomst eller "Sluta dela".
+- Ändrar två personer samtidigt sparas den som kom sist som egen kopia "(din version)".
+- KRÄVER att filen delning.sql körs en gång i Supabase SQL Editor (nya användare får den inbyggd i Min profil).
+- Läsare lämnar en delad fastighet genom att högerklicka på den i listan.
+
+NYTT I v1.7.1
+- Flytande verktyg bredvid markerat objekt (rotera, ta bort). Tangent R roterar. Försvinner när du klickar någon annanstans.
+- Dämpat tema: svart/grått med grönt som accent. Sidopanelen har en lugn, svagt rörlig bakgrund (stängs av om Windows är inställt på minskad rörelse).
+
+NYTT I v1.7
+- Importera ritning som PNG, PDF eller SKP (SketchUp). PDF visas direkt i appen. SKP kan inte visas: exportera en PNG/PDF ur SketchUp och importera den.
+- Filer-fliken: ritningsfiler har knappen "Som planritning" och egna ikoner.
+- Objekt i planritningen: 16 symboler (handfat, toalett, dusch, badkar, diskho, diskmaskin, kylskap, frysskap, kombiskap, tvattmaskin, torktumlare, torkskap, spis, koksflakt, element, varmvattenberedare). Rotera och koppla till utrustningspost.
+- Utrustning: Detaljer med historik och dokument per post. "Visa" hoppar till platsen i ritningen.
+- Paminnelser kan exporteras som kalenderfil (.ics).
+- Markeringsikonerna (brand, vatten osv.) ar mindre.
+
+NYTT I v1.6
+- Synk av ALLT: även foton, planritningsbilder, dokument och 3D-modeller (Supabase Storage).
+  Har du redan kört SQL-koden från v1.5 måste du köra den nya koden en gång till (Min profil > Visa SQL-koden).
+  Gamla "policy"-rader som redan finns ger felet "already exists" - ignorera det, resten körs.
+- Flikarna: välj grupp (Översikt, Byggnad, Teknik, Drift) så visas dess flikar på en egen rad.
+- Etiketter: välj fastighet (eller alla), typ och exakt modell, bocka för poster och välj antal per post.
+  Knappen finns under "Fler" i Information och i Alla fabrikat.
+
+NYTT I v1.5
+- Min profil (kugghjulet och profilen längst ned till vänster): logga in, skapa konto och synka mellan enheter.
+  Kräver en gratis Supabase-databas. Följ stegen i Min profil (SQL + två nycklar), eller lägg filen cloud.json
+  (se cloud.example.json) i appens mapp. Du förblir inloggad. Synkar information, inte foton/ritningsbilder/3D-filer.
+- Veckan på startsidan, återkommande påminnelser (Klar ✓ flyttar fram datumet), konfetti när något blir klart.
+- Etiketter med QR-kod för utrustning (Information > Etiketter, ark med 3 x 7).
+- Flikarna är grupperade: Översikt, Byggnad, Teknik, Drift.
+- Inställningar är ett kugghjul under fastighetslistan. Rullistor syns nu även i mörkt läge.
+
+NYTT I 1.3
+- Navigeringsknapparna i ritytan stannar i ritytan när du scrollar
+- Flikarna går att dra med musen för att ändra ordning (sparas per fastighet)
+
+TIDIGARE (1.2)
+- Navigeringen i ritytan (pilar, zoom, Hela ytan, Fullskärm) ligger nere i högra hörnet
+- Alla fastigheter > Alla fabrikat: sök fabrikat, modell, plats/hyresgäst och typ i ALLA fastigheter,
+  visa alla poster eller "en av varje" (gruppera likadana)
+- Flikar: ＋ Flik lägger till/tar bort, eller högerklicka på en flik. Varning och animation.
+
+TIDIGARE (1.1)
+- Grön, klimatsmart design (ljust och mörkt läge finns kvar) och ny animerad logga
+- Ta bort våningar, byta namn på våningar
+- Byggnadstyper i 3D: villa, radhus, lägenhetshus, höghus
+- Flik "Information": fabrikat/modell på kylskåp, frysar, toaletter, element, fönster m.m.
+- Flikar för Hissar, Garageportar, Grindar och Kontakter (lägg till/dölj flikar med "＋ Flik")
+- Dela: skicka fastigheter till kollegor (.fkdata) och skapa förhandsvisning (HTML-fil)
+- Sök i alla fastigheter, automatiska påminnelser från datum, listan "Att åtgärda"
+
+UPPDATERA FRÅN VERSION 1.0 (din data påverkas inte)
+1. Packa upp den nya zip-filen i samma mapp som förut och välj "Ersätt filerna".
+   (Mappen node_modules ligger kvar, du behöver inte köra 1-Installera.bat igen.)
+2. Starta med 2-Starta.bat och testa.
+3. Kör 3-Bygg-exe.bat för att skapa nya .exe-filer.
+Din data ligger i Dokument\Fastighetskollen och rörs inte av uppdateringen.
+
+FASTIGHETSKOLLEN v1.4 – NYHETER
+- Startsida: försenat, snart och att åtgärda i alla fastigheter. Klicka på en rad för att hoppa dit.
+- Förbrukning: välj år, jämför med förra året, mätaravläsning med avvikelsevarning, kWh/m².
+- Skriv ut: informationsblad som PDF per fastighet eller våning (knappen "Skriv ut").
+- Nycklar och koder: ny flik. Värdena är dolda tills du slår på "Visa koder".
+- Foton på utrustning: ＋ Foto i tabellen under Information.
+- Lager i planritningen: visa bara brand, el, vatten osv (knappen "Lager").
+- Automatisk säkerhetskopia: Inställningar. Standard: på, varje vecka, sparas i Dokument\Fastighetskollen-säkerhetskopior, de 8 senaste behålls.
+- Skrivskyddad förhandsvisning: Dela > Förhandsvisning (reglaget "Skrivskyddad").
+- Importera utrustning från Excel (.xlsx) eller CSV: knappen i Information.
+- Ny iOS-inspirerad design med reglage och segmentknappar.
+
+UPPDATERA FRÅN v1.3
+Ersätt filerna i mappen (src, main.js, preload.js, package.json). Du behöver INTE köra 1-Installera.bat igen
+(inga nya paket). Starta med 2-Starta.bat eller bygg om med 3-Bygg-exe.bat. Din data rörs inte.
+
+OBS: koder under "Nycklar och koder" sparas som vanlig text i data.json. Skydda datorn och säkerhetskopiorna.
+
+FÖRSTA GÅNGEN (ny installation)
+1. Installera Node.js (LTS) från https://nodejs.org
+2. Packa upp zip-filen till t.ex. C:\Fastighetskollen
+3. Dubbelklicka 1-Installera.bat (kräver internet, några minuter)
+4. Dubbelklicka 2-Starta.bat för att köra appen
+5. Dubbelklicka 3-Bygg-exe.bat för att skapa .exe i mappen "dist"
+
+DELA MED KOLLEGOR
+- Knappen "Dela" uppe till höger:
+  * Skicka fastigheter: sparar en .fkdata-fil. Kollegan (som har appen) väljer
+    Dela > Ta emot fastigheter och slipper skriva in allt igen. Filer och bilder följer med.
+  * Förhandsvisning: sparar EN HTML-fil som kollegor dubbelklickar på och öppnar i
+    webbläsaren, utan installation. Ändringar där sparas bara hos dem.
+
+VAR SPARAS MIN DATA?
+Dokument\Fastighetskollen
+  data.json / data.backup.json   dina fastigheter och uppgifter
+  Filer\<fastighet>\             importerade filer, bilder, ritningar, 3D-modeller
+Säkerhetskopior hamnar i Dokument\Fastighetskollen-säkerhetskopior (ändras i Inställningar).
+
+OM NÅGOT GÅR FEL
+- "npm finns inte": installera Node.js och starta om datorn.
+- Windows varnar vid start av .exe: klicka "Mer information" och sedan "Kör ändå".
+- Felet "symbolic link" vid bygget: kör 3-Bygg-exe.bat som administratör.
+- Tom skärm: starta med 2-Starta.bat och läs felmeddelandena i det svarta fönstret.
+
+FORTSÄTTA UTVECKLA MED CLAUDE
+Bifoga src\index.html (och gärna main.js och preload.js) i en ny chatt och beskriv ändringen.

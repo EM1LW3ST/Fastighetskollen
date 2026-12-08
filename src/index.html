@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Fastighetskollen – fastighetsarkiv</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="../node_modules/three/build/three.min.js"></script>
+<script src="../node_modules/three/examples/js/loaders/GLTFLoader.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="intro"><div><svg class="lgo an" viewBox="0 0 120 100" width="170" height="142" role="img" aria-label="Fastighetskollen"><path class="g" pathLength="1" d="M6 90H114" fill="none" stroke="var(--mu)" stroke-width="2.2" stroke-linecap="round"/><path class="w" pathLength="1" d="M30 90V54H82V90" fill="none" stroke="var(--tx)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path class="rf" pathLength="1" d="M24 56L56 30L88 56" fill="none" stroke="var(--tx)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><rect class="wn" x="37" y="62" width="11" height="11" rx="1.5" fill="#ffe08a" stroke="var(--tx)" stroke-width="1.6"/><rect class="dr" x="60" y="68" width="11" height="22" rx="1.5" fill="none" stroke="var(--tx)" stroke-width="1.8"/><g transform="rotate(39 56 30)"><rect class="pn pn1" x="62" y="21" width="10" height="6" rx="1" fill="#2a6f9e" stroke="#9fd3ff" stroke-width=".6"/><rect class="pn pn2" x="74" y="21" width="10" height="6" rx="1" fill="#2a6f9e" stroke="#9fd3ff" stroke-width=".6"/><rect class="pn pn3" x="86" y="21" width="10" height="6" rx="1" fill="#2a6f9e" stroke="#9fd3ff" stroke-width=".6"/></g><path class="el" pathLength="1" d="M88 49V66" fill="none" stroke="#f5b942" stroke-width="2.2" stroke-linecap="round"/><rect class="mt" x="84" y="66" width="9" height="12" rx="1.5" fill="var(--pn)" stroke="var(--tx)" stroke-width="1.4"/><path class="bl" d="M89 67.5l-3 5h2.5l-1 4 3.5-5.5h-2.5z" fill="#f5b942"/><g class="bu"><circle class="bc" cx="104" cy="84" r="6"/><circle class="bc" cx="111" cy="81" r="7"/><circle class="bc" cx="107" cy="75" r="5.5"/></g></svg><h1>Fastighetskollen</h1><p>Smart drift · Lägre förbrukning · Hållbara hus</p><div class="bar"><i></i></div><button class="btn pri" id="go">Öppna</button></div></div>
+<div class="app">
+<aside>
+  <div class="logo"><svg class="lgo " viewBox="0 0 120 100" width="44" height="37" role="img" aria-label="Fastighetskollen"><path class="g" pathLength="1" d="M6 90H114" fill="none" stroke="var(--mu)" stroke-width="2.2" stroke-linecap="round"/><path class="w" pathLength="1" d="M30 90V54H82V90" fill="none" stroke="var(--tx)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path class="rf" pathLength="1" d="M24 56L56 30L88 56" fill="none" stroke="var(--tx)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><rect class="wn" x="37" y="62" width="11" height="11" rx="1.5" fill="#ffe08a" stroke="var(--tx)" stroke-width="1.6"/><rect class="dr" x="60" y="68" width="11" height="22" rx="1.5" fill="none" stroke="var(--tx)" stroke-width="1.8"/><g transform="rotate(39 56 30)"><rect class="pn pn1" x="62" y="21" width="10" height="6" rx="1" fill="#2a6f9e" stroke="#9fd3ff" stroke-width=".6"/><rect class="pn pn2" x="74" y="21" width="10" height="6" rx="1" fill="#2a6f9e" stroke="#9fd3ff" stroke-width=".6"/><rect class="pn pn3" x="86" y="21" width="10" height="6" rx="1" fill="#2a6f9e" stroke="#9fd3ff" stroke-width=".6"/></g><path class="el" pathLength="1" d="M88 49V66" fill="none" stroke="#f5b942" stroke-width="2.2" stroke-linecap="round"/><rect class="mt" x="84" y="66" width="9" height="12" rx="1.5" fill="var(--pn)" stroke="var(--tx)" stroke-width="1.4"/><path class="bl" d="M89 67.5l-3 5h2.5l-1 4 3.5-5.5h-2.5z" fill="#f5b942"/><g class="bu"><circle class="bc" cx="104" cy="84" r="6"/><circle class="bc" cx="111" cy="81" r="7"/><circle class="bc" cx="107" cy="75" r="5.5"/></g></svg><b>Fastighetskollen</b></div>
+  <input id="gs" class="srch" placeholder="Sök i alla fastigheter..." oninput="gsearch(this.value)" style="margin-bottom:10px">
+  <div id="gr"></div>
+  <button class="prop" id="gb" onclick="G=true;render()">Startsida<small>Överblick över alla fastigheter</small></button>
+  <div class="lbl"><span>Fastigheter</span><button class="plus" title="Lägg till fastighet" onclick="adding=!adding;render()">+</button></div>
+  <div id="add"></div>
+  <div id="list"></div>
+  <div class="sbf"><button class="prop sbp" id="pf" onclick="profBox()"><span class="av off" id="avt">?</span><span style="min-width:0"><b id="pfn">Min profil</b><small id="pfs"></small></span></button><button class="gear" title="Inställningar" aria-label="Inställningar" onclick="setBox()"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
+  <div class="note" style="margin-top:14px">Högerklicka på en fastighet för att radera den.</div>
+</aside>
+<main>
+  <header>
+    <div id="hd"></div>
+    <div class="chips" style="margin:0"><button class="btn" onclick="shareBox()">Dela</button><button class="btn" onclick="printBox()">Skriv ut</button><button class="btn" id="eb" onclick="E=!E;render()">Redigera</button><button class="btn" id="th" title="Växla ljust och mörkt läge">◐</button></div>
+  </header>
+  <div class="tabs" id="tabs"></div>
+  <div id="tmn"></div>
+  <div id="ov" class="grid">
+    <div id="v">
+      <div class="tip">Dra för att vrida · scrolla för zoom · klicka på den gröna punkten</div>
+      <div class="ctl" id="ctl"></div>
+    </div>
+    <div id="st"></div>
+  </div>
+  <div id="pane" hidden></div>
+  <div class="note">Allt sparas automatiskt på din dator i Dokument\Fastighetskollen.</div>
+</main>
+</div>
+<div id="mo"></div>
+<input type="file" id="fi" hidden>
+<script src="app/app-01.js"></script>
+<script src="app/app-02.js"></script>
+<script src="app/app-03.js"></script>
+<script src="app/app-04.js"></script>
+<script src="app/app-05.js"></script>
+<script src="app/app-06.js"></script>
+<script src="app/app-07.js"></script>
+<script src="app/app-08.js"></script>
+<script src="app/app-09.js"></script>
+<script src="app/app-10.js"></script>
+<script src="app/app-11.js"></script>
+<script src="app/app-12.js"></script>
+</body>
+</html>
