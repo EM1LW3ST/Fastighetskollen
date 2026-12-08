@@ -1,0 +1,40 @@
+name: Bygg och publicera
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  bygg:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Version
+        id: v
+        shell: bash
+        run: echo "ver=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+      - name: Finns versionen redan?
+        id: ex
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view "v${{ steps.v.outputs.ver }}" >/dev/null 2>&1; then echo "finns=1" >> "$GITHUB_OUTPUT"; else echo "finns=0" >> "$GITHUB_OUTPUT"; fi
+      - name: Syntaxkoll
+        if: steps.ex.outputs.finns == '0'
+        shell: bash
+        run: |
+          node --check main.js
+          for f in src/app/*.js; do node --check "$f"; done
+      - name: Installera
+        if: steps.ex.outputs.finns == '0'
+        run: npm install
+      - name: Bygg och publicera
+        if: steps.ex.outputs.finns == '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npx electron-builder --win --publish always
