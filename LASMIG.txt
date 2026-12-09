@@ -128,3 +128,7 @@ OM NÅGOT GÅR FEL
 
 FORTSÄTTA UTVECKLA MED CLAUDE
 Bifoga src\index.html (och gärna main.js och preload.js) i en ny chatt och beskriv ändringen.
+
+NYTT I v1.10.0
+- Webb/mobilversion (installeras på hemskärmen): se Min profil › Mobilen.
+- Länk som fyller i molninställningen på mobilen automatiskt.
