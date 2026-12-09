@@ -9,14 +9,18 @@
   .app{padding-top:env(safe-area-inset-top,0px)}
   :root{padding-top:0;padding-bottom:0}
   /* Övre fält med meny */
-  aside{position:sticky;top:0;z-index:30;min-height:62px;padding:8px 14px;background:var(--bg);border-bottom:1px solid var(--ln);display:flex;flex-wrap:wrap;align-items:center;gap:8px;max-height:none}
+  aside{position:sticky;top:0;z-index:30;min-height:62px;padding:8px 14px 10px;background:var(--bg);border-bottom:1px solid var(--ln);display:flex;flex-wrap:wrap;align-items:center;gap:8px;max-height:none}
   aside::before,aside::after{display:none!important}
-  aside>.logo{flex:1;margin:0;min-width:0;padding-right:56px}
+  aside>.logo{flex:1;margin:0;min-width:0;padding-right:56px;min-height:46px;display:flex;align-items:center;gap:8px}
   aside>.logo svg{width:34px;height:auto}
   #mnu{display:flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:0 11px;background:var(--pn);border:1px solid var(--ln);border-radius:12px;position:absolute;right:14px;top:calc(8px + env(safe-area-inset-top,0px));cursor:pointer;z-index:2}
   body.nav-open #mnu span:nth-child(1){transform:translateY(7px) rotate(45deg)}body.nav-open #mnu span:nth-child(2){opacity:0}body.nav-open #mnu span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
   #mnu span{display:block;height:2px;background:var(--tx);border-radius:2px}
-  aside>*:not(.logo):not(#mnu){display:none}
+  aside>*:not(.logo):not(#mnu):not(#gs):not(#gr){display:none}
+  aside>#gs{flex:0 0 100%;margin:0!important}
+  aside>#gr{flex:0 0 100%;max-height:55vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  aside>#gr:empty{display:none}
+  body.nav-open aside>#gs,body.nav-open aside>#gr{max-height:none}
   body.nav-open aside{position:fixed;inset:0;overflow-y:auto;padding-top:calc(10px + env(safe-area-inset-top,0px));padding-bottom:calc(24px + env(safe-area-inset-bottom,0px));align-content:flex-start}
   body.nav-open aside>*:not(.logo):not(#mnu){display:block;flex:0 0 100%}
   body.nav-open aside>.sbf{display:flex}
