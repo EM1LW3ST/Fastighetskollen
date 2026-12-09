@@ -26,5 +26,4 @@ for (const f of ['mobile.css', 'fk-web.js', 'manifest.webmanifest', 'icon-192.pn
 const shell = ['./', 'index.html', 'style.css', 'mobile.css', 'fk-web.js', 'manifest.webmanifest', 'icon-192.png',
   ...fs.readdirSync(path.join(out, 'app')).map((f) => 'app/' + f)];
 fs.writeFileSync(path.join(out, 'sw.js'), fs.readFileSync(path.join(root, 'web', 'sw.js'), 'utf8').replace('__VER__', ver).replace('__SHELL__', JSON.stringify(shell)));
-fs.writeFileSync(path.join(out, '.nojekyll'), '');
 console.log('Webb byggd:', ver, '→', out);
