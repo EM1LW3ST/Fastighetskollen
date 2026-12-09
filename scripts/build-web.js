@@ -16,7 +16,7 @@ html = html
   .replace(GLTF, '<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>')
   .replace('<link rel="stylesheet" href="style.css">',
     '<link rel="manifest" href="manifest.webmanifest">\n<meta name="theme-color" content="#050606">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n<meta name="apple-mobile-web-app-title" content="Fastighetskollen">\n<link rel="apple-touch-icon" href="apple-touch-icon.png">\n<link rel="icon" href="icon-192.png">\n<link rel="stylesheet" href="style.css">\n<link rel="stylesheet" href="mobile.css">')
-  .replace('<script src="app/app-01.js"></script>', '<script src="fk-web.js"></script>\n<script src="app/app-01.js"></script>');
+  .replace('<script src="app/app-01.js"></script>', '<script>window.__FKV=' + JSON.stringify(require(path.join(root, 'package.json')).version) + '</script>\n<script src="fk-web.js"></script>\n<script src="app/app-01.js"></script>');
 need('fk-web.js', 'fk-web');
 html = html.replace('scrolla för zoom', 'nyp eller scrolla för zoom').replace('Högerklicka på en fastighet för att radera den.', 'Håll in en fastighet för att radera den.');
 fs.writeFileSync(path.join(out, 'index.html'), html);

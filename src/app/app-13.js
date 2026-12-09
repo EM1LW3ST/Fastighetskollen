@@ -6,6 +6,8 @@ function mobLink(){const c=cfg();if(!c)return;
   const fb=()=>{const t=document.getElementById('mlt');if(t){t.style.display='block';t.value=l;t.select()}};
   try{navigator.clipboard.writeText(l).then(done,fb)}catch(e){fb()}}
 (function(){const r0=profBox;profBox=function(){r0.apply(this,arguments);
+  const m0=document.querySelector('#mo .mo>div');
+  if(window.__PWA&&m0&&!document.getElementById('fkv')){const v=document.createElement('div');v.id='fkv';v.className='hint';v.style.marginTop='14px';v.textContent='Webbversion '+(window.__FKV||'?');m0.insertBefore(v,[...m0.querySelectorAll('.chips')].pop()||null)}
   if(window.__PWA||!cfg()||!ses())return;
   const m=document.querySelector('#mo .mo>div');if(!m||document.getElementById('mlb'))return;
   const d=document.createElement('div');
