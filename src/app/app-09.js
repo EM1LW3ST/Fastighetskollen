@@ -128,7 +128,7 @@ function profBox(){profBadge();
   modal(h+`<div class="chips" style="margin:18px 0 0"><button class="btn on" onclick="cfx()">Klar</button></div>`,520)}
 function setSyn(o){const s=Object.assign(syn(),o);if('keys' in o)s.dirty=true;lss('fk.syn',s);if(s.on&&s.dirty)onSaved()}
 async function syncNow0(){stat('Synkar…');try{const row=await pullRow(),s=syn();if(row&&row.updated_at!==s.seen){if(s.dirty||!s.seen)return askSync(row);if(!await applyRemote(row))stat('Uppdaterad från molnet')}else await pushNow()}catch(e){stat(e.net?'Offline – synkas senare':'Synkfel: '+e.message)}profBox()}
-async function boot(){if(booted||!CLOUD)return;booted=true;profBadge();if(!cfg())return;if(!ses())return gate();await syncStart()}
+async function boot(){if(booted||!CLOUD)return;booted=true;profBadge();if(!cfg())return;if(!ses()){if(lsg('fk.skip')&&!lsg('fk.cfg'))return;return gate()}await syncStart()}
 if(CLOUD){document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ses()&&!syn().dirty&&!$('gate')&&!document.querySelector('#mo .mo'))syncStart()});setInterval(()=>{const a=document.activeElement;if(ses()&&!syn().dirty&&!document.hidden&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))&&!document.querySelector('#mo .mo'))syncStart()},3e5)}
 let lastG='';
 function tabRows(){const tb=$('tabs'),g=tb&&tb.querySelector('.seg.grp');if(!g||G)return;const add=tb.querySelector('.tab.add'),pills=[...tb.querySelectorAll('.tab:not(.add)')],cg=tgOf(tab),sl=cg!=lastG;lastG=cg;
