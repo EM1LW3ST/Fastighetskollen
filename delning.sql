@@ -28,6 +28,7 @@ create policy "shares skapa" on fk_shares for insert
   with check (owner = auth.uid() and left(key, 8) = left(auth.uid()::text, 8));
 create policy "shares andra" on fk_shares for update
   using (owner = auth.uid()) with check (owner = auth.uid());
+drop policy if exists "shares ta bort" on fk_shares;
 create policy "shares ta bort" on fk_shares for delete
   using (owner = auth.uid() or lower(member_email) = lower(auth.jwt()->>'email'));
 
@@ -40,11 +41,13 @@ create policy "shared visa" on fk_shared for select
     and s.owner = fk_shared.owner and lower(s.member_email) = lower(auth.jwt()->>'email')));
 create policy "shared skapa" on fk_shared for insert
   with check (owner = auth.uid() and left(key, 8) = left(auth.uid()::text, 8));
+drop policy if exists "shared andra" on fk_shared;
 create policy "shared andra" on fk_shared for update
   using (owner = auth.uid() or exists (select 1 from fk_shares s where s.key = fk_shared.key
     and s.owner = fk_shared.owner and s.role = 'edit' and lower(s.member_email) = lower(auth.jwt()->>'email')))
   with check (owner = auth.uid() or exists (select 1 from fk_shares s where s.key = fk_shared.key
     and s.owner = fk_shared.owner and s.role = 'edit' and lower(s.member_email) = lower(auth.jwt()->>'email')));
+drop policy if exists "shared ta bort" on fk_shared;
 create policy "shared ta bort" on fk_shared for delete using (owner = auth.uid());
 
 drop policy if exists "delade filer visa" on storage.objects;
@@ -55,11 +58,13 @@ create policy "delade filer visa" on storage.objects for select
     left((storage.foldername(name))[2], 8) = left(auth.uid()::text, 8)
     or exists (select 1 from fk_shares s where s.key = (storage.foldername(name))[2]
       and lower(s.member_email) = lower(auth.jwt()->>'email'))));
+drop policy if exists "delade filer ladda upp" on storage.objects;
 create policy "delade filer ladda upp" on storage.objects for insert
   with check (bucket_id = 'fk-files' and (storage.foldername(name))[1] = 's' and (
     left((storage.foldername(name))[2], 8) = left(auth.uid()::text, 8)
     or exists (select 1 from fk_shares s where s.key = (storage.foldername(name))[2]
       and s.role = 'edit' and lower(s.member_email) = lower(auth.jwt()->>'email'))));
+drop policy if exists "delade filer ersatt" on storage.objects;
 create policy "delade filer ersatt" on storage.objects for update
   using (bucket_id = 'fk-files' and (storage.foldername(name))[1] = 's' and (
     left((storage.foldername(name))[2], 8) = left(auth.uid()::text, 8)
