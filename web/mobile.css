@@ -47,3 +47,10 @@
   .files{grid-template-columns:repeat(2,1fr)!important}
   #gate>*{max-width:100%}
 }
+/* 3D-vyn får aldrig bli bredare än skärmen (annars hamnar modellen åt sidan) */
+@media(max-width:820px){
+  .app>main{min-width:0;width:100%}
+  #ov.grid{grid-template-columns:minmax(0,1fr)}
+  #v{min-width:0;width:100%;max-width:100%;overflow:hidden}
+  #v canvas{width:100%!important;height:100%!important;position:absolute;inset:0}
+}
