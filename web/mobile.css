@@ -22,7 +22,7 @@
   aside>#gr:empty{display:none}
   body.nav-open aside>#gs,body.nav-open aside>#gr{max-height:none}
   body.nav-open aside{position:fixed;inset:0;overflow-y:auto;padding-top:calc(10px + env(safe-area-inset-top,0px));padding-bottom:calc(24px + env(safe-area-inset-bottom,0px));align-content:flex-start}
-  body.nav-open aside>*:not(.logo):not(#mnu){display:block;flex:0 0 100%}
+  body.nav-open aside>*:not(.logo):not(#mnu):not(#gs):not(#gr){display:block;flex:0 0 100%}
   body.nav-open aside>.sbf{display:flex}
   body.nav-open aside>.lbl{display:flex}
   .prop{padding:14px;min-height:48px}
