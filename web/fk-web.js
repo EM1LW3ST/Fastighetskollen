@@ -110,6 +110,13 @@
       });
     }
 
+    /* Håll fältet synligt när tangentbordet kommer upp */
+    document.addEventListener('focusin', (e) => {
+      const t = e.target;
+      if (!t || !/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+      setTimeout(() => { try { t.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (x) {} }, 350);
+    });
+
     /* Lång tryckning = högerklick (radera fastighet/flik) */
     let lt = null, sx = 0, sy = 0, fired = false;
     document.addEventListener('touchstart', (e) => {

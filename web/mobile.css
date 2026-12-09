@@ -36,8 +36,9 @@
   aside>.note{display:none!important}
   .kp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .kp div{min-width:0;padding:12px 14px}
-  .mo{padding:0!important;align-items:flex-end!important}
-  .mo>div{width:100%!important;max-width:100%!important;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0!important;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+  .mo{padding:0!important;align-items:flex-start!important}
+  .mo>div{width:100%!important;max-width:100%!important;max-height:100vh;max-height:100dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;border-radius:0 0 18px 18px!important;padding-top:calc(18px + env(safe-area-inset-top,0px));padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+  input,textarea,select{-webkit-user-select:text;user-select:text}
   table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
   .files{grid-template-columns:repeat(2,1fr)!important}
   #gate>*{max-width:100%}
