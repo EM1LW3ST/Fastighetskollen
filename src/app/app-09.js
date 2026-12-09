@@ -117,7 +117,8 @@ create policy "delade filer ersatt" on storage.objects for update
     left((storage.foldername(name))[2], 8) = left(auth.uid()::text, 8)
     or exists (select 1 from fk_shares s where s.key = (storage.foldername(name))[2]
       and s.role = 'edit' and lower(s.member_email) = lower(auth.jwt()->>'email'))));`;
-function cfgSave(){const u=$('cu').value.trim(),k=$('ck').value.trim();if(!/^https:\/\/[^\s]+$/.test(u)||k.length<20)return aMsg('Fyll i både Project URL (https://…) och anon-nyckel.');lss('fk.cfg',{url:u,key:k});profBox()}
+function cfgUrl(x){x=(x||'').trim();try{const t=new URL(x);let m=/supabase\.com\/dashboard\/project\/([a-z0-9]+)/i.exec(t.href);if(m)return 'https://'+m[1]+'.supabase.co';return t.protocol==='https:'?t.origin:''}catch(e){return ''}}
+function cfgSave(){const u=cfgUrl($('cu').value),k=$('ck').value.replace(/\s+/g,'');if(!u||k.length<20)return aMsg('Fyll i både Project URL (https://xxxx.supabase.co) och anon-nyckel.');lss('fk.cfg',{url:u,key:k});profBox()}
 function profBox(){profBadge();
   if(!CLOUD)return modal(`<p>Min profil</p><div class="hint" style="margin-bottom:14px">Konton och synkning mellan enheter finns i den installerade appen.</div><button class="btn on" onclick="cfx()">Stäng</button>`);
   const c=cfg(),s=ses(),sy=syn();let h=`<p>Min profil</p><div class="lbl" style="margin-top:0">Ditt namn</div><input value="${esc(pname())}" placeholder="Visas på startsidan" onchange="lss('fk.name',this.value.trim());profBadge()">`;
