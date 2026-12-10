@@ -85,6 +85,6 @@ ${tl=='o'?opalHtml():''}${lyHtml()}<div id="pp"></div><div class="plan stage"><s
   if(PH[tab])h.innerHTML=pgh(tab,PH[tab])+h.innerHTML;
   if(tab=='Påminnelser')h.innerHTML+=autoHtml(p);
   if(E)h.innerHTML+=`<div style="margin-top:30px"><button class="btn" id="del" onclick="ask(cur)">Ta bort fastighet</button></div>`;
-  if(tab=='Planritningar'&&p.pl[fl]&&!f.plans[fl]){draw();wire();panel()}
+  if(tab=='Planritningar'&&p.pl[fl]&&(!f.plans[fl]||p.pl[fl].ov)){draw();wire();panel()}
   if(tab=='Planritningar'&&typeof zImgInit=='function')zImgInit();
 }

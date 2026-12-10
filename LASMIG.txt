@@ -148,3 +148,5 @@ NYTT I v1.12.0
 NYTT I v1.13.0
 - Importerade planritningsbilder (PNG m.fl.) går nu att zooma och flytta direkt: rulla/nyp för att zooma, dra för att flytta, dubbelklicka för 3x, knapparna +, − och Anpassa.
 - Mycket kraftigare inzoomning i ritläget när du placerar ikoner och objekt på bilden.
+
+v1.13.1: Fix: ikoner/objekt kan läggas på importerade bilder och bilden försvinner inte längre när man väljer verktyg/objekt.
