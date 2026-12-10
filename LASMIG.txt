@@ -137,3 +137,6 @@ NYTT I v1.11.0
 - Molnuppgifterna (Project URL/nyckel) är inbyggda: nya medlemmar skapar bara konto med e-post, lösenord och inbjudningskod.
 - Inbjudningskoden visas i Min profil (Bjud in medlemmar) med knapp som kopierar en färdig inbjudan.
 - Kör inbjudan.sql i Supabase en gång (kan köras flera gånger). Byt kod: update public.fk_invite set code='NY-KOD' where id=1;
+
+NYTT I v1.11.1
+- Hyresgäster: flikarna Uthyrt/Vakant. Vakant visar varje rum med våning och kvm, och raden Vakant visar rumsnamnen.
