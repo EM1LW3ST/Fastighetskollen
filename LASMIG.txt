@@ -150,3 +150,4 @@ NYTT I v1.13.0
 - Mycket kraftigare inzoomning i ritläget när du placerar ikoner och objekt på bilden.
 
 v1.13.1: Fix: ikoner/objekt kan läggas på importerade bilder och bilden försvinner inte längre när man väljer verktyg/objekt.
+v1.14.0: Skriv ut: val "Alla fastigheter" ger ett PDF med alla fastigheter (varje på egen sida).
