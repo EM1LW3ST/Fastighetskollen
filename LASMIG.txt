@@ -144,3 +144,7 @@ NYTT I v1.11.1
 NYTT I v1.12.0
 - Startsida: ny flik Hyresgäster med alla hyresgäster och vakanta lokaler i alla fastigheter (Uthyrt/Vakant, sök, uthyrningsgrad).
 - Tryck på en hyresgästs namn eller på i-knappen (i båda hyresgästvyerna) för att fylla i kontaktperson, mobil, telefon, e-post, org.nr, avtal, hyra, adress och anteckningar. Företagsnamnet kan döpas om.
+
+NYTT I v1.13.0
+- Importerade planritningsbilder (PNG m.fl.) går nu att zooma och flytta direkt: rulla/nyp för att zooma, dra för att flytta, dubbelklicka för 3x, knapparna +, − och Anpassa.
+- Mycket kraftigare inzoomning i ritläget när du placerar ikoner och objekt på bilden.

@@ -8,7 +8,7 @@ function panel(){const e=$('pp');if(!e)return;const k=ck();
 function ed(k,v){hp();const o=ck()[sel.t][sel.i];o[k]=v;if(k=='w'||k=='h')delete o.m;save();draw();panel()}
 function wd(d){const o=ck()[sel.t][sel.i];ed('l',Math.max(4,(o.l||(sel.t=='d'?8:10))+d))}
 function delSel(){if(!sel)return;hp();ck()[sel.t].splice(sel.i,1);sel=null;save();draw();panel()}
-function zm(f,cx=zv.x+zv.w/2,cy=zv.y+zv.h/2){const w=cl(zv.w*f,25,500),h=w*zv.h/zv.w;zv.x=clx(cx-(cx-zv.x)*w/zv.w,w);zv.y=cly(cy-(cy-zv.y)*h/zv.h,h);zv.w=w;zv.h=h;draw()}
+function zm(f,cx=zv.x+zv.w/2,cy=zv.y+zv.h/2){const w=cl(zv.w*f,5,500),h=w*zv.h/zv.w;zv.x=clx(cx-(cx-zv.x)*w/zv.w,w);zv.y=cly(cy-(cy-zv.y)*h/zv.h,h);zv.w=w;zv.h=h;draw()}
 function pt(e){const r=$('ps').getBoundingClientRect();return[zv.x+(e.clientX-r.left)/r.width*zv.w,zv.y+(e.clientY-r.top)/r.height*zv.h]}
 function hit2(x,y){const k=ck(),n=(a,m)=>a.findIndex(o=>Math.hypot(o.x-x,o.y-y)<m);let i;
   if((i=n(k.k,3))>=0)return{t:'k',i};if((i=n(k.d,5))>=0)return{t:'d',i};if((i=n(k.w,6))>=0)return{t:'w',i};for(let z=(k.o||[]).length-1;z>=0;z--)if(inO(k.o[z],x,y))return{t:'o',i:z};
