@@ -140,3 +140,7 @@ NYTT I v1.11.0
 
 NYTT I v1.11.1
 - Hyresgäster: flikarna Uthyrt/Vakant. Vakant visar varje rum med våning och kvm, och raden Vakant visar rumsnamnen.
+
+NYTT I v1.12.0
+- Startsida: ny flik Hyresgäster med alla hyresgäster och vakanta lokaler i alla fastigheter (Uthyrt/Vakant, sök, uthyrningsgrad).
+- Tryck på en hyresgästs namn eller på i-knappen (i båda hyresgästvyerna) för att fylla i kontaktperson, mobil, telefon, e-post, org.nr, avtal, hyra, adress och anteckningar. Företagsnamnet kan döpas om.
