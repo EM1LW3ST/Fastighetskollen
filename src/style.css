@@ -438,3 +438,8 @@ aside::after{background:radial-gradient(ellipse 38% 22% at 62% 24%,color-mix(in 
 .tbw{overflow-x:auto}.tbw table{width:100%}.tbw td,.tbw th{white-space:nowrap}
 .kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.kp div{min-width:0}
 .tg.soon{color:#c98a1e;border-color:#c98a1e}
+#gnav{display:flex;flex-direction:column;gap:2px;margin-bottom:6px}
+#gnav .gn{display:flex;align-items:center;gap:10px;padding:9px 12px}
+#gnav .gni{display:inline-flex;color:var(--mu)}#gnav .gni svg{width:18px;height:18px}
+#gnav .gn.on .nvi{color:var(--au)}
+#bnav{display:none}

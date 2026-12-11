@@ -157,3 +157,5 @@ v1.14.2: Utskrift: förbrukning per månad och år (värme, el, vatten) läggs u
 v2.0.0: Ny startsida (nyckeltal + genvägskort) och nya avsnitt Avtal, Lokaler, Ekonomi. Hyresgästinfo utökad (uppsägningstid, indexering, deposition, verksamhet). Avtal som går ut blir påminnelser.
 
 v2.1.0: Hyresgäster och Lokaler sammanslagna (status-designen). Lägenhets-/lokalnummer per hyresgäst, sökbart (även i sidomenyns sök). Signerat avtal kan bifogas per hyresgäst (sparas i Filer > Avtal) och syns i Avtal-listan.
+
+v2.2.0: Säg upp senast (uppsägningstid -> datum + påminnelse), historik per hyresgäst, hyreshöjning (procent, datum, Tillämpa), Underhåll (plan + kostnader), källarförråd/parkering/tillbehör per hyresgäst, sidomeny på dator och nedre flikrad på mobil.
