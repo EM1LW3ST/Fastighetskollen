@@ -14,6 +14,7 @@ function tnBox(pi,e){const q=P[pi];if(!q)return;const n=decodeURIComponent(e),f=
   let h=`<p>Hyresgäst</p><div class="hint" style="margin:-6px 0 12px">${esc(q.n)}${rooms?' · '+esc(rooms):''}${ar_?' · '+ar_.toFixed(1).replace('.',',')+' m²':''}</div><div class="lbl" style="margin-top:0">Hyresgäst / företag</div><input value="${esc(n)}"${d} onchange="tnRen(${pi},'${e}',this.value)">`;
   TNF.forEach(([k,l,t])=>{h+=`<div class="lbl">${l}</div><input type="${t}" value="${esc(f[k]||'')}"${d} onchange="tnSet(${pi},'${e}','${k}',this.value)">`});
   h+=`<div class="lbl">Övrig information</div><textarea rows="4"${d} placeholder="Nycklar, kontaktvägar, avtalsvillkor, anmärkningar..." onchange="tnSet(${pi},'${e}','nt',this.value)">${esc(f.nt||'')}</textarea>`;
+  h+=typeof tnDocs=='function'?tnDocs(pi,e,ro):'';
   const tel=(f.mob||f.tel||'').replace(/[^\d+]/g,'');
   h+=`<div class="chips" style="margin-top:14px">${tel?`<a class="btn" href="tel:${tel}">Ring</a>`:''}${f.mob?`<a class="btn" href="sms:${(f.mob||'').replace(/[^\d+]/g,'')}">SMS</a>`:''}${f.em?`<a class="btn" href="mailto:${esc(f.em)}">Mejla</a>`:''}<button class="btn on" onclick="cfx()">Klar</button></div>`;
   modal(h)}

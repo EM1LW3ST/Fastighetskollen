@@ -155,3 +155,5 @@ v1.14.1: Utskrift: hyresgäster hämtas nu från samma källa som hyresgästflik
 v1.14.2: Utskrift: förbrukning per månad och år (värme, el, vatten) läggs under respektive informationsblad.
 
 v2.0.0: Ny startsida (nyckeltal + genvägskort) och nya avsnitt Avtal, Lokaler, Ekonomi. Hyresgästinfo utökad (uppsägningstid, indexering, deposition, verksamhet). Avtal som går ut blir påminnelser.
+
+v2.1.0: Hyresgäster och Lokaler sammanslagna (status-designen). Lägenhets-/lokalnummer per hyresgäst, sökbart (även i sidomenyns sök). Signerat avtal kan bifogas per hyresgäst (sparas i Filer > Avtal) och syns i Avtal-listan.
