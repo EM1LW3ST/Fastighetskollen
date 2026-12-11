@@ -43,6 +43,6 @@ function rlSet(i,k,v){const r=p.rl[fl][i];if(!r)return;r[k]=k=='a'?(String(v).tr
 function rlU(i,v){const r=p.rl[fl][i];if(!r)return;r.u=!!v;save();const e=$('rls');if(e)e.innerHTML=rlSum()}
 
 render();init();
-const it=$('intro'),cls=()=>{if(!window.__b){window.__b=1;setTimeout(boot,300)}it.classList.add('off');setTimeout(()=>it.style.display='none',800)};it.onclick=cls;setTimeout(cls,8200);
+const it=$('intro'),cls=()=>{if(!window.__b){window.__b=1;setTimeout(boot,300)}it.classList.add('off');setTimeout(()=>it.style.display='none',800)};it.onclick=cls;setTimeout(cls,6200);
 if(window.__PREVIEW){const bn=document.createElement('div');bn.className='pvb';bn.textContent=RO?'Skrivskyddad förhandsvisning – du kan titta och söka, men inte ändra':'Förhandsvisning – dina ändringar sparas bara i den här webbläsaren';document.body.prepend(bn)}
 
