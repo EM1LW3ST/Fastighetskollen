@@ -1,6 +1,6 @@
 {
   "name": "fastighetskollen",
-  "version": "1.14.0",
+  "version": "1.14.1",
   "description": "Fastighetskollen – fastighetsarkiv med 3D-modell, planritningar, tekniska uppgifter och förbrukning",
   "main": "main.js",
   "author": "Fastighetskollen",
