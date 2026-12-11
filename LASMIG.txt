@@ -163,3 +163,5 @@ v2.2.0: Säg upp senast (uppsägningstid -> datum + påminnelse), historik per h
 v2.2.1: Hyresgäst först och Lokal sist i tabellen. Bifoga/ta bort avtal direkt i Avtal-listan (finns kvar i hyresgästens info).
 
 v2.3.0: Ny logga i appen: huset borttaget. Intro: kabel kopplas in i texten Fastighetskollen, bokstäverna får ström, de två L:en blir lägenhetshus med tända fönster och människor går fram. Sidomenyn visar texten med L:en som små hus.
+
+v2.3.1: Intro: vanliga L (samma font), fönster tänds och försvinner; svart kabel kopplas in i F; ljust gulvitt sken i stället för grönt. Logga i sidomenyn är ren text.
