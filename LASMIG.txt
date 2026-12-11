@@ -153,3 +153,5 @@ v1.13.1: Fix: ikoner/objekt kan läggas på importerade bilder och bilden försv
 v1.14.0: Skriv ut: val "Alla fastigheter" ger ett PDF med alla fastigheter (varje på egen sida).
 v1.14.1: Utskrift: hyresgäster hämtas nu från samma källa som hyresgästfliken (inkl. kontaktuppgifter och vakanta lokaler).
 v1.14.2: Utskrift: förbrukning per månad och år (värme, el, vatten) läggs under respektive informationsblad.
+
+v2.0.0: Ny startsida (nyckeltal + genvägskort) och nya avsnitt Avtal, Lokaler, Ekonomi. Hyresgästinfo utökad (uppsägningstid, indexering, deposition, verksamhet). Avtal som går ut blir påminnelser.
